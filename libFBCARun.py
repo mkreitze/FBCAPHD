@@ -141,6 +141,8 @@ def runFBCA(S, sMat, neighbourhood = NEIGHBOURHOOD, steps=GENS, show = False, sh
         render(fbcaCur, colours, filename = f"{filename}Final.png")
     if show:
         frames[0].save(f"{filename}.gif", save_all=True, append_images=frames[1:])
+    with open(f"{filename}.txt", "w") as f:
+        np.savetxt(f"{filename}.txt", fbcaCur, fmt='%d')
     return fbcaCur
 
 def sanityCheck(h = H ,w= W,s = S):
