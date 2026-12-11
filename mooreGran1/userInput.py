@@ -6,6 +6,9 @@ H = 100 # height of FBCA
 GENS = 25
 # Number of states
 S = 2
+# For Full Analysis
+VISUALIZEOUTPUT = False
+
 
 # Score matrix for example
 SMAT = np.array([
@@ -39,7 +42,6 @@ NEIGHBOURHOOD = np.array([
 GRANULARITY = 1
 RADIUSOFPROJECTION = 10
 STARTX = RADIUSOFPROJECTION
-
 
 # Hard coded de Bruijn tori
 DEBT332 = np.array([

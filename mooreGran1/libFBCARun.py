@@ -130,19 +130,21 @@ def updateFBCA(fbcaCur, S, sMat, neighbourhood = NEIGHBOURHOOD):
     fbcaNext = fbcaCur[next_rows, next_cols] #updates the map
     return fbcaNext
 
-def runFBCA(S, sMat, neighbourhood = NEIGHBOURHOOD, steps=GENS, show = False, showFinal = False, filename = "output.png", colours = COLOURS, fixedRNG = False):
-    fbcaCur = initFBCA(np.zeros((H, W), dtype=np.uint8) , S, fixedRNG = fixedRNG) 
+def runFBCA(S, sMat, h= H, w = W, neighbourhood = NEIGHBOURHOOD, steps=GENS, show = False, showFinal = False, filename = "output.png", colours = COLOURS, fixedRNG = False):
+    fbcaCur = initFBCA(np.zeros((h, w), dtype=np.uint8) , S, fixedRNG = fixedRNG) 
     frames = []
     for step in range(steps):
         if show:
             frames.append(render(fbcaCur, colours, filename = f"{filename}{step}.png", save=False))
         fbcaCur = updateFBCA(fbcaCur, S, sMat, neighbourhood)
     if showFinal:
-        render(fbcaCur, colours, filename = f"{filename}Final.png")
+        render(fbcaCur, colours, filename = f"{filename}.png")
     if show:
         frames[0].save(f"{filename}.gif", save_all=True, append_images=frames[1:])
-    with open(f"{filename}.txt", "w") as f:
-        np.savetxt(f"{filename}.txt", fbcaCur, fmt='%d')
+    # incase we want to make a dedicated file for each output in text
+    # with open(f"{filename}.txt", "w") as f:
+    #     np.savetxt(f"{filename}.txt", fbcaCur, fmt='%d') 
+
     return fbcaCur
 
 def sanityCheck(h = H ,w= W,s = S):

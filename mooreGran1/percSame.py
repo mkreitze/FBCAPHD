@@ -4,6 +4,7 @@ import glob
 import re
 import math
 import matplotlib.pyplot as plt
+import h5py
 
 desiredString = "mooreGran1behaviour"
 # loads png, looks through colours, outputs binary matrix
@@ -18,6 +19,12 @@ def png_to_binary_matrix(filename):
     # white -> 1
     matrix = (pixels > 127).astype(np.uint8)
 
+    return matrix
+
+# NOTE do not include .h5 in filename
+def h5_to_binary_matrix(filename, index): 
+    with h5py.File(f"{filename}.h5", "r") as f:
+        matrix_137 = f[filename][index]
     return matrix
 
 def makePic(similarity_matrix, rows, cols,index="", title="Similarity"):
