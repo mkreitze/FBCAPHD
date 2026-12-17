@@ -27,5 +27,5 @@ with h5py.File(f"{outputFile}.h5", "w") as f:
 if VISUALIZEOUTPUT:
     collage.makeCollage(f"{outputFile}Im_")
 
-if EXACTSAME:
+# if EXACTSAME:
     
